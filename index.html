@@ -4045,8 +4045,9 @@
       // picture and what the context is without opening an email
       // app. Comments go to a form inbox and are not shown on the
       // page; the good detail is folded into the captions later.
-      // The photo is identified by its caption (with the file name
-      // alongside, since a few captions repeat).
+      // The photo is identified by its caption plus its number in
+      // the gallery, since a few captions repeat. Never send p.src:
+      // it is a multi-megabyte data URI and Google drops the post.
       var PHOTO_COMMENT_URL =
         "https://docs.google.com/forms/d/e/1FAIpQLScB9KtiOn-h7gGC2mq0PZ6JykfY8PTUjyVqanVEmS0TRzJUBw/formResponse";
       var sentPhotoComments = {};
@@ -4129,7 +4130,7 @@
           var body = new URLSearchParams();
           body.append(
             "entry.33357985",
-            (p.caption ? p.caption + " (" + p.src + ")" : p.src)
+            (p.caption ? p.caption + " [bilde " + (index + 1) + "]" : "[bilde " + (index + 1) + "]")
           );
           body.append("entry.1410248749", commenter);
           body.append("entry.1703338904", comment);
